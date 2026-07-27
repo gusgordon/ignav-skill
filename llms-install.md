@@ -2,15 +2,18 @@
 
 Ignav Flights is a hosted MCP server providing live flight prices, booking links, and airport lookup via Streamable HTTP at `https://ignav.com/mcp`.
 
-- **Anonymous testing**: Available without signup (rate-limited).
-- **Authenticated usage**: Use an API key via the `X-Api-Key` header. [Sign up](https://ignav.com/signup) and view your key on the [dashboard](https://ignav.com/dashboard).
+- **OAuth (recommended)**: Compatible cloud clients discover Ignav's OAuth metadata and open the Ignav sign-in flow automatically.
+- **API key**: Other clients can use an Ignav API key as a bearer token. [Sign up](https://ignav.com/signup) and view your key on the [dashboard](https://ignav.com/dashboard).
 
-**Anonymous JSON config example:**
+**OAuth JSON config example:**
 
 ```json
 {
-  "type": "streamable-http",
-  "url": "https://ignav.com/mcp"
+  "mcpServers": {
+    "ignav": {
+      "url": "https://ignav.com/mcp"
+    }
+  }
 }
 ```
 
@@ -18,10 +21,13 @@ Ignav Flights is a hosted MCP server providing live flight prices, booking links
 
 ```json
 {
-  "type": "streamable-http",
-  "url": "https://ignav.com/mcp",
-  "headers": {
-    "X-Api-Key": "YOUR_API_KEY"
+  "mcpServers": {
+    "ignav": {
+      "url": "https://ignav.com/mcp",
+      "headers": {
+        "Authorization": "Bearer YOUR_API_KEY"
+      }
+    }
   }
 }
 ```

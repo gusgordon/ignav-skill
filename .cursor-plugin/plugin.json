@@ -1,0 +1,29 @@
+{
+  "name": "ignav-flights",
+  "displayName": "Ignav Flights",
+  "version": "1.0.0",
+  "description": "Search live flight prices, resolve airports, and return working booking links.",
+  "author": {
+    "name": "Gus Gordon",
+    "email": "gus@ignav.com"
+  },
+  "publisher": "Ignav",
+  "homepage": "https://ignav.com/docs/mcp",
+  "repository": "https://github.com/gusgordon/ignav-skill",
+  "license": "MIT",
+  "logo": "assets/logo.png",
+  "keywords": [
+    "flights",
+    "travel",
+    "airfare",
+    "booking",
+    "mcp"
+  ],
+  "category": "productivity",
+  "tags": [
+    "travel",
+    "flight-search",
+    "booking-links"
+  ],
+  "mcpServers": ".mcp.json"
+}
