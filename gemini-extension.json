@@ -1,0 +1,10 @@
+{
+  "name": "ignav-flights",
+  "version": "1.0.0",
+  "description": "Live flight search, cheapest-date comparisons, airport lookup, and booking links. Requires a verified Ignav account with OAuth.",
+  "mcpServers": {
+    "ignav": {
+      "httpUrl": "https://ignav.com/mcp"
+    }
+  }
+}
