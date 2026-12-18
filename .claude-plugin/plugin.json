@@ -1,0 +1,13 @@
+{
+  "name": "ignav-flights",
+  "version": "1.0.0",
+  "description": "Compare flight itineraries, interpret checkout links and migrate Amadeus Self-Service search code to Ignav. Live searches require a connected Ignav account.",
+  "author": {
+    "name": "Ignav",
+    "url": "https://ignav.com"
+  },
+  "homepage": "https://ignav.com/docs/mcp",
+  "privacyPolicyUrl": "https://ignav.com/privacy",
+  "repository": "https://github.com/gusgordon/ignav-skill",
+  "license": "MIT"
+}

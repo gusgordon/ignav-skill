@@ -1,0 +1,8 @@
+{
+  "name": "ignav",
+  "description": "Flight search and developer skills for Ignav.",
+  "owner": { "name": "Ignav" },
+  "plugins": [
+    { "name": "ignav-flights", "source": "./" }
+  ]
+}

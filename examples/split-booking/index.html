@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One return trip, two purchases? · Ignav</title>
+<style>
+  body { max-width: 38rem; margin: 3rem auto; padding: 0 1rem; font: 1rem/1.6 system-ui; color: #102440 }
+  h1 { font-size: 1.6rem; line-height: 1.25 }
+  a { color: #2057a0 }
+  pre { overflow: auto; padding: 1rem; background: #eff4fa; border-radius: .5rem }
+</style>
+<h1>One return trip, two purchases?</h1>
+<p>Each group in <code>booking_options</code> needs its own checkout.
+  Links in the same group are alternatives. This sample shows the first
+  link in each group and opens an explanation instead of a checkout.</p>
+<label><input type="checkbox" checked> Split the trip into separate purchases</label>
+<ol aria-live="polite"></ol>
+<a href="https://ignav.com/docs/quickstart?utm_source=stackblitz" target="_blank" rel="noopener">Try a real search with the Ignav Quickstart</a>
+<pre></pre>
+<script type="module">
+  const combined = [
+    { legs: ["outbound", "inbound"], links: [
+      { specificity: "exact_flight", url: "https://ignav.com/docs/booking-links#exact-flight" },
+      { specificity: "search_results", url: "https://ignav.com/docs/booking-links#search-results" }
+    ] }
+  ];
+  const separate = [
+    { legs: ["outbound"], links: [{ specificity: "search_results", url: "https://ignav.com/docs/booking-links#search-results" }] },
+    { legs: ["inbound"], links: [{ url: "https://ignav.com/docs/booking-links#unspecified" }] }
+  ];
+  const toggle = document.querySelector("input");
+  const purchases = document.querySelector("ol");
+
+  function render() {
+    const booking_options = toggle.checked ? separate : combined;
+    document.querySelector("pre").textContent = JSON.stringify({ booking_options }, null, 2);
+    purchases.replaceChildren();
+    for (const { legs, links: [link] } of booking_options) {
+      const item = document.createElement("li");
+      const a = document.createElement("a");
+      a.href = link.url;
+      a.target = "_blank";
+      a.rel = "noopener";
+      a.textContent = link.specificity === "exact_flight" ? "Preselected flights"
+        : link.specificity === "search_results" ? "Search results" : "Selection unspecified";
+      item.append(legs.join(" + ") + " · ", a);
+      purchases.append(item);
+    }
+  }
+  toggle.addEventListener("change", render);
+  render();
+</script>
+</html>

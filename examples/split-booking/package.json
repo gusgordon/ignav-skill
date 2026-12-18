@@ -1,0 +1,5 @@
+{
+  "name": "ignav-split-booking",
+  "private": true,
+  "scripts": { "dev": "node server.mjs" }
+}
