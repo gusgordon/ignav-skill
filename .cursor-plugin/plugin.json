@@ -1,8 +1,8 @@
 {
   "name": "ignav-flights",
   "displayName": "Ignav Flights",
-  "version": "1.0.0",
-  "description": "Search live flight prices, resolve airports, and return working booking links.",
+  "version": "1.1.0",
+  "description": "Compare flights, find checkout links and migrate Amadeus Self-Service searches. Live searches require a connected Ignav account.",
   "author": {
     "name": "Gus Gordon",
     "email": "gus@ignav.com"
@@ -16,7 +16,6 @@
     "flights",
     "travel",
     "airfare",
-    "booking",
     "mcp"
   ],
   "category": "productivity",
@@ -25,5 +24,6 @@
     "flight-search",
     "booking-links"
   ],
+  "skills": "skills/",
   "mcpServers": ".mcp.json"
 }

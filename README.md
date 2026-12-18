@@ -1,40 +1,41 @@
-# Ignav Flights MCP Server and Agent Skill
+# Ignav flight search and migration skills
 
-Official agent skill and examples for Ignav.
+Use [Ignav Flights](skills/ignav-flights/SKILL.md) to compare itineraries and understand which flights need separate purchases. Use [Amadeus Self-Service to Ignav](skills/amadeus-self-service-to-ignav/SKILL.md) to migrate flight offers, flexible-date searches and airport lookups.
 
-Ignav is a self-serve API for live flight prices and working booking links. The first 1,000 successful requests are free, then usage is $2.00 per 1,000 successful requests.
+## Install a skill
 
-This repository contains the official Ignav MCP metadata, marketplace configuration, client examples, and agent-facing installation notes.
+Choose the skill you need with the [skills CLI](https://skills.sh/docs).
 
-Links:
-
-- [Docs](https://ignav.com/docs)
-- [MCP server](https://ignav.com/docs/mcp)
-- [Agent docs](https://ignav.com/docs/agents)
-- [Playground](https://ignav.com/playground)
-
-## Contents
-
-This repository contains example configurations and installation details for connecting to Ignav Flights, a hosted MCP server offering live flight prices, booking links, and airport lookup. Refer to [`llms-install.md`](llms-install.md) for concise OAuth and API-key instructions.
-
-## Agent marketplaces
-
-The repository includes the official MCP Registry metadata in [`server.json`](server.json) and a Cursor plugin manifest in [`.cursor-plugin/plugin.json`](.cursor-plugin/plugin.json). Marketplace installs connect to Ignav's hosted MCP server and authenticate users through OAuth.
-
-## REST API
-
-All REST calls use `https://ignav.com/api` and require:
-
-```text
-X-Api-Key: YOUR_API_KEY
+```sh
+npx skills add gusgordon/ignav-skill --skill ignav-flights
+npx skills add gusgordon/ignav-skill --skill amadeus-self-service-to-ignav
 ```
 
-Fare searches return itineraries with an opaque `ignav_id`. Pass that ID to `POST /api/fares/booking-links` to get `booking_options[].links[].url`.
+Try “Help me migrate this Amadeus round-trip search to Ignav. Test it offline.” You can use both skills with supplied code or data. The [ChatGPT and Codex package](plugin.json) includes the skills alone. Install both skills together with Codex CLI.
 
-MCP users can point compatible clients at:
-
-```text
-https://ignav.com/mcp
+```sh
+codex plugin marketplace add gusgordon/ignav-skill
+codex plugin add ignav-flight-tools@ignav
 ```
 
-MCP `search_flights` results include `booking_url` directly.
+## Connect for live results
+
+The [Claude](.claude-plugin/plugin.json) and [Cursor](.cursor-plugin/plugin.json) plugins use the [hosted MCP server](https://ignav.com/docs/mcp) at `https://ignav.com/mcp`. Connect through OAuth with a verified Ignav account. In Claude Code, use the following command or see [other client setups](examples/mcp-configs/README.md).
+
+```text
+/plugin install ignav-flights --marketplace gusgordon/ignav-skill
+```
+
+Try “Find nonstop flights from SFO to JFK for one adult 30 days from today. Show me the options before looking up links.”
+
+- `search_airports` resolves airport names. `search_cheapest_dates` compares flexible dates.
+- `search_flights` returns itineraries. For a selected itinerary, pass its `ignav_id` to `get_booking_links` on the same account.
+- Each group in `booking_options` needs one purchase. Travelers choose one link per group and confirm the flights and final price on each booking site. Ignav cannot issue tickets or manage reservations.
+
+## Developer examples
+
+- [API quickstart](https://ignav.com/docs/quickstart) and [OpenAPI schema](https://ignav.com/openapi.json)
+- [Fare analytics in Colab](https://colab.research.google.com/github/gusgordon/ignav-skill/blob/main/examples/fare-analytics.ipynb)
+- [Split booking on StackBlitz](https://stackblitz.com/github/gusgordon/ignav-skill/tree/main/examples/split-booking?file=index.html)
+
+[Privacy policy](https://ignav.com/privacy) · [Support](mailto:gus@ignav.com)
