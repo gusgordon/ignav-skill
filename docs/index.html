@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Amadeus request converter for the Ignav flight API</title>
+  <meta name="description" content="Convert Amadeus Self-Service flight offers, cheapest dates and airport search parameters to Ignav JSON or cURL in your browser. No API key required.">
+  <link rel="canonical" href="https://gusgordon.github.io/ignav-skill/">
+  <link rel="icon" href="ignav.svg">
+  <link rel="stylesheet" href="app.css">
+  <script src="app.mjs" type="module"></script>
+</head>
+<body>
+<header>
+  <nav class="wrap" aria-label="Project">
+    <a class="brand" href="https://ignav.com/"><img src="ignav.svg" alt="" width="29" height="29">Ignav</a>
+    <span class="brand-sub">Developer tools</span>
+    <a class="guide" href="https://ignav.com/docs/amadeus-self-service-shutdown">Migration guide <span aria-hidden="true">↗</span></a>
+    <a href="https://github.com/gusgordon/ignav-skill/tree/main/docs">Source <span aria-hidden="true">↗</span></a>
+  </nav>
+</header>
+<main class="wrap">
+  <div class="intro">
+    <div>
+      <h1>Amadeus request converter</h1>
+      <p>Turn Self-Service GET parameters into a request for the Ignav flight API.</p>
+    </div>
+    <div class="route" id="route" aria-hidden="true">
+      <span id="from">SFO</span>
+      <svg viewBox="0 0 136 52" fill="none">
+        <path d="M5 43 Q68 -13 131 43" stroke="currentColor" stroke-dasharray="3 4" stroke-width="1.5"/>
+        <circle cx="5" cy="43" r="3.5" stroke="currentColor" stroke-width="2"/>
+        <circle cx="131" cy="43" r="3.5" stroke="currentColor" stroke-width="2"/>
+        <path fill="#e83938" d="M57 13h7L60 4h4l6 9h8l4 2.5L78 18h-8l-6 9h-4l4-9h-7l-3 2v-9z"/>
+      </svg>
+      <span id="to">JFK</span>
+    </div>
+  </div>
+  <noscript>Enable JavaScript to convert a request. The mapping guide below also works without scripts.</noscript>
+  <section class="tool" aria-label="Convert flight search parameters">
+    <div class="actions">
+      <div class="samples" role="group" aria-label="Load an example">
+        <span>Examples</span>
+        <button data-example="offers">Flight offers</button>
+        <button data-example="dates">Cheapest dates</button>
+        <button data-example="airports">Airports</button>
+      </div>
+      <label id="region">Market <select id="market" aria-label="Ignav market"></select></label>
+    </div>
+    <div class="panels">
+      <div class="input pane">
+        <div class="bar">
+          <label for="input">Amadeus parameters</label>
+          <button id="clear">Clear</button>
+        </div>
+        <textarea id="input" rows="12" aria-describedby="hint" placeholder="Paste JSON or a query string" autocapitalize="off" autocomplete="off" spellcheck="false"></textarea>
+        <p class="foot" id="hint">Use JSON or the query after <code>?</code>. Keep keys and personal data out.</p>
+      </div>
+      <section class="output pane" aria-label="Converted request">
+        <div class="bar">
+          <h2>Ignav request</h2>
+          <button id="format" aria-pressed="false">cURL</button>
+          <button id="copy">Copy JSON</button>
+        </div>
+        <div id="endpoint"><strong id="method"></strong><code id="path"></code></div>
+        <pre id="result" tabindex="0" aria-label="Request preview"></pre>
+        <p id="problem" role="alert" hidden></p>
+        <div class="foot">
+          <span id="count" role="status"></span>
+          <select id="stay" aria-label="Preview stay length" hidden></select>
+        </div>
+      </section>
+    </div>
+    <div class="safety"><span aria-hidden="true"></span>Conversion stays in this tab. The tool never sends or saves your input.</div>
+    <section id="advice">
+      <h2 id="kind">Before you switch</h2>
+      <ul id="notes"></ul>
+    </section>
+  </section>
+  <section class="reference">
+    <h2>What changes in the request?</h2>
+    <dl>
+      <dt>Flight Offers Search</dt>
+      <dd>Use <a href="https://ignav.com/docs/one-way">one-way fares</a> without a return date. With <code>returnDate</code>, use <a href="https://ignav.com/docs/round-trip">round-trip fares</a>. A nonstop filter becomes <code>max_stops: 0</code>.</dd>
+      <dt>Flight Cheapest Date Search</dt>
+      <dd>Choose up to 31 departure dates per <a href="https://ignav.com/docs/cheapest-dates">fare calendar</a>. Each round-trip stay length needs a separate call. Omit <code>stay_days</code> for one way.</dd>
+      <dt>Airport &amp; City Search</dt>
+      <dd>Send <code>keyword</code> as <code>q</code> to <a href="https://ignav.com/docs/airports">airport search</a>. City-only lookups need different handling.</dd>
+      <dt>Currency and checkout</dt>
+      <dd>The <a href="https://ignav.com/docs/markets">market</a> influences availability and currency. Check the returned currency. Request <a href="https://ignav.com/docs/booking-links">booking links</a> only after selection. The traveler checks out on the seller’s site.</dd>
+    </dl>
+    <p>Run the cURL examples in a trusted terminal with <code>IGNAV_API_KEY</code> set. The converter is free. Successful live requests count toward <a href="https://ignav.com/pricing">API usage</a>.</p>
+  </section>
+</main>
+<footer class="wrap">An independent migration aid by Ignav for selected <a href="https://github.com/amadeus4dev/amadeus-open-api-specification/tree/main/spec/json">Amadeus Self-Service GET requests</a>. It does not create orders or issue tickets.</footer>
+</body>
+</html>

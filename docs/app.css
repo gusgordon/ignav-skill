@@ -1,0 +1,106 @@
+:root { color-scheme:light; --ink:#20252e; --muted:#5f6470; --line:#dadbd9; --paper:#f8f8f6; --red:#b42120; --mono:ui-monospace,"SFMono-Regular",Consolas,monospace }
+* { box-sizing:border-box }
+body { background:var(--paper); color:var(--ink); font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; margin:0 }
+.wrap { width:min(1100px,92%); margin:auto }
+a { color:inherit; text-underline-offset:3px; text-decoration-color:#888e99 }
+a:hover { color:var(--red); text-decoration-color:currentColor }
+h1,h2,p,pre { margin:0 }
+h1 { font-size:clamp(33px,4.3vw,54px); line-height:1.09; letter-spacing:-.052em }
+h2 { font-size:17px; letter-spacing:-.025em }
+header { border-bottom:1px solid var(--line) }
+nav,.brand,.intro,.actions,.bar,.foot,.samples,.route,.safety,#endpoint,#region { display:flex; align-items:center }
+nav { gap:22px; font-size:14px; height:74px }
+nav a { text-decoration:none; font-weight:600 }
+.brand { font-size:22px; letter-spacing:-.05em; gap:9px }
+.brand-sub { border-left:1px solid var(--line); padding-left:21px; color:var(--muted) }
+.guide { margin-left:auto }
+.intro { gap:24px; justify-content:space-between; margin:49px 0 35px }
+.intro p { margin-top:11px; color:var(--muted); font-size:18px }
+.route { font:600 14px var(--mono); align-items:flex-end; letter-spacing:.06em; gap:7px; padding:0 7px 16px 0 }
+.route svg { width:128px; color:#78818c }
+button,select { line-height:1.35; font-family:inherit; font-size:14px; font-weight:550; color:inherit; cursor:pointer; border-radius:8px; border:1px solid var(--line); background:white; padding:8px 14px; min-height:36px }
+select { padding-left:9px; max-width:100% }
+button:hover,select:hover { border-color:#898e99 }
+:focus-visible { outline:3px solid #4284dc; outline-offset:3px }
+button:disabled { opacity:.6; cursor:default }
+.actions,.samples,#region { gap:8px; flex-wrap:wrap; font-size:14px; color:#444a55 }
+.actions { justify-content:space-between; margin-bottom:14px }
+.samples span { margin-right:6px }
+.samples button[aria-pressed=true] { background:#ffedeb; color:#982523; border-color:#f6b0aa }
+.panels { display:grid; grid-template-columns:1fr 1fr; border-radius:17px; box-shadow:0 10px 24px #10141f09 }
+.pane { display:flex; flex-direction:column; min-width:0; border:1px solid; overflow:hidden }
+.input { background:white; border-color:var(--line); border-right:none; border-radius:17px 0 0 17px }
+.output { color:white; background:#1b202b; border-radius:0 17px 17px 0; border-color:#1b202b }
+.bar,.foot { padding:12px 20px; gap:9px }
+.bar { min-height:63px; border-bottom:1px solid var(--line); font-weight:650 }
+.bar h2,.bar label { font-size:16px; letter-spacing:-.018em; margin-right:auto }
+.bar button { padding:6px 11px; min-height:33px; font-size:13px; white-space:nowrap }
+.output .bar { border-color:#363d4b }
+.output button,#stay { background:#292f3b; border:1px solid #525866; color:#fff }
+#copy { background:#fff; color:#1b202b; border-color:#fff }
+#format[aria-pressed=true] { color:#a7ead6; border-color:#6fbaab }
+#copy:hover { background:#eaeefb }
+#format:hover,#stay:hover { border-color:#fff }
+code,textarea,pre,#endpoint { font-family:var(--mono) }
+pre,textarea { font-size:14px; line-height:1.65; word-break:break-word; white-space:pre-wrap; overflow:auto; padding:16px 20px; flex:auto; tab-size:2 }
+textarea { display:block; border:0; color:#1b263d; resize:vertical; min-height:285px; width:100% }
+textarea:focus { outline:2px solid #4779cd; outline-offset:-2px }
+pre { color:#e9edf9; padding-top:7px; max-height:390px }
+#endpoint { font-size:13px; overflow-wrap:anywhere; align-items:flex-start; gap:9px; padding:15px 20px 0 }
+#method { color:#8ee8ce; flex:none }
+#problem { padding:21px; color:#ffc5be; overflow-wrap:anywhere }
+.foot { font-size:13px; min-height:48px; justify-content:space-between; border-top:1px solid var(--line); margin-top:auto; color:var(--muted) }
+p.foot { display:block }
+.output .foot { color:#c0c9dc; border-color:#363d4b; padding-block:8px }
+#stay { font-size:13px; min-height:31px; padding:3px 8px }
+.safety { justify-content:center; color:var(--muted); font-size:13px; gap:8px; padding:16px 0 }
+.safety span { flex:none; width:7px; height:7px; background:#197c60; border-radius:50% }
+#advice { background:#efefea; border-radius:12px; padding:19px 23px; margin-top:8px }
+ul { margin:5px 0 0; padding-left:20px; font-size:15px; color:#484e57 }
+li+li { margin-top:4px }
+.reference { margin:43px 0; font-size:15px }
+.reference h2 { font-size:24px }
+dl { margin:17px 0; display:grid; grid-template-columns:27% 1fr }
+dt,dd { border-top:1px solid var(--line); padding:15px 0; margin:0 }
+dt { font-weight:600; padding-right:12px }
+dd,.reference p,footer { color:#535b67 }
+.reference a { font-weight:550; color:#203c68 }
+.reference code { font-size:.92em }
+footer { padding:25px 0 40px; border-top:1px solid var(--line); font-size:13px }
+[hidden] { display:none !important }
+@media(max-width:920px) {
+  .route,.samples span { display:none }
+  .intro { margin:34px 0 28px }
+  .bar,.foot,textarea,pre,#endpoint { padding-inline:14px }
+  textarea,pre { font-size:13px }
+}
+@media(max-width:740px) {
+  .panels,dl,dt,dd { display:block }
+  .input { border-right:1px solid var(--line); border-bottom:none; border-radius:15px 15px 0 0 }
+  .output { border-radius:0 0 15px 15px }
+  .bar { min-height:55px; gap:7px }
+  .intro { margin:26px 0 20px }
+  .intro p { font-size:16px }
+  .brand-sub { display:none }
+  nav { height:59px; font-size:13px; gap:13px }
+  .brand { font-size:20px; gap:6px }
+  .brand img { width:24px; height:24px }
+  .actions { margin-bottom:11px }
+  .samples { flex-wrap:wrap; gap:6px }
+  .samples button,select { font-size:13px; padding:6px 10px }
+  .bar button { padding-inline:9px }
+  textarea { min-height:178px; height:234px; font-size:14px }
+  #problem { padding:17px 14px }
+  .safety { font-size:12px; align-items:baseline }
+  #advice { padding:16px }
+  .reference { margin:29px 0 }
+  dt { padding-bottom:5px }
+  dd { border-top:none; padding-top:0 }
+}
+@media(max-width:363px) {
+  .bar { padding-inline:10px; gap:5px }
+  .bar h2,.bar label { font-size:14px }
+  .bar button,.samples button { font-size:12px; padding-inline:6px }
+  .samples { gap:4px }
+  .samples button { padding-inline:5px }
+}
