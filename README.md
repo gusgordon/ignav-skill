@@ -34,6 +34,7 @@ Try “Find nonstop flights from SFO to JFK for one adult 30 days from today. Sh
 
 ## Developer examples
 
+- [Convert Amadeus search parameters](https://gusgordon.github.io/ignav-skill/) to Ignav JSON or cURL in your browser. See the [migration guide](https://ignav.com/docs/amadeus-self-service-shutdown) for Python and Node.js examples.
 - [API quickstart](https://ignav.com/docs/quickstart) and [OpenAPI schema](https://ignav.com/openapi.json)
 - [Fare analytics in Colab](https://colab.research.google.com/github/gusgordon/ignav-skill/blob/main/examples/fare-analytics.ipynb)
 - [Split booking on StackBlitz](https://stackblitz.com/github/gusgordon/ignav-skill/tree/main/examples/split-booking?file=index.html)
