@@ -26,15 +26,20 @@ The [Claude](.claude-plugin/plugin.json) and [Cursor](.cursor-plugin/plugin.json
 /plugin install ignav-flights --marketplace gusgordon/ignav-skill
 ```
 
-Try “Find nonstop flights from SFO to JFK for one adult 30 days from today. Show me the options before looking up links.”
+Try “Compare nonstop cash fares and JetBlue points from JFK to LAX for one adult in economy 30 days from today. Match the same flight and include taxes. Wait for me to choose before looking up links.”
 
-- `search_airports` resolves airport names. `search_cheapest_dates` compares flexible dates.
-- `search_flights` returns itineraries. For a selected itinerary, pass its `ignav_id` to `get_booking_links` on the same account.
-- Each group in `booking_options` needs one purchase. Travelers choose one link per group and confirm the flights and final price on each booking site. Ignav cannot issue tickets or manage reservations.
+Resolve ambiguous airports with `search_airports`. For flexible dates, use a calendar first, then search the selected date for itineraries.
+
+| Fare | Calendar | Exact dates | Selected itinerary |
+| --- | --- | --- | --- |
+| Cash | `search_cheapest_dates` | `search_flights` | `get_booking_links` |
+| [Points or miles](https://ignav.com/docs/awards) | `search_award_cheapest_dates` (one-way) | `search_awards` | `get_award_booking_links` |
+
+Pass the selected itinerary’s `ignav_id` to the matching tool on the same account. Each group in `booking_options` needs one purchase. Travelers choose one link per group and confirm availability and final prices before paying or transferring points. Ignav cannot issue tickets or manage reservations.
 
 ## Developer examples
 
-- [Convert Amadeus search parameters](https://gusgordon.github.io/ignav-skill/) to Ignav JSON or cURL in your browser. See the [migration guide](https://ignav.com/docs/amadeus-self-service-shutdown) for Python and Node.js examples.
+- [Convert Amadeus search parameters](https://gusgordon.github.io/ignav-skill/) to Ignav JSON or cURL in your browser. See the [migration guide](https://ignav.com/library/amadeus-self-service-shutdown) for Python and Node.js examples.
 - [API quickstart](https://ignav.com/docs/quickstart) and [OpenAPI schema](https://ignav.com/openapi.json)
 - [Fare analytics in Colab](https://colab.research.google.com/github/gusgordon/ignav-skill/blob/main/examples/fare-analytics.ipynb)
 - [Split booking on StackBlitz](https://stackblitz.com/github/gusgordon/ignav-skill/tree/main/examples/split-booking?file=index.html)
