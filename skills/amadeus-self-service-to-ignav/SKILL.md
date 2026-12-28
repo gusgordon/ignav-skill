@@ -21,4 +21,4 @@ Read `itineraries` instead of `data`. Map `outbound` and any `inbound` segments 
 
 Run the migrated caller with local fixtures for an empty result, a round trip, grouped links and a missing link. Verify passenger totals, currency and dates. Use live requests only when authorized.
 
-[Python and Node.js examples](https://ignav.com/docs/amadeus-self-service-shutdown) · [Response fields](https://ignav.com/docs/response-format)
+[Python and Node.js examples](https://ignav.com/library/amadeus-self-service-shutdown) · [Response fields](https://ignav.com/docs/response-format)

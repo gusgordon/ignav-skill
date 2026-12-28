@@ -1,6 +1,6 @@
 # llms-install.md
 
-Ignav Flights is a hosted MCP server providing live flight prices, booking links, and airport lookup via Streamable HTTP at `https://ignav.com/mcp`.
+Ignav Flights is a hosted MCP server for airport lookup, cash fares, award flights, flexible dates and booking links via Streamable HTTP at `https://ignav.com/mcp`.
 
 - **OAuth (recommended)**: Compatible cloud clients discover Ignav's OAuth metadata and open the Ignav sign-in flow automatically.
 - **API key**: Other clients can use an Ignav API key as a bearer token. [Sign up](https://ignav.com/signup) and view your key on the [dashboard](https://ignav.com/dashboard).

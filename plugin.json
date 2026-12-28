@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "ignav-flight-tools",
-  "version": "1.0.0",
-  "description": "Interpret Ignav flight results and migrate Amadeus Self-Service searches to the Ignav API.",
+  "version": "1.1.0",
+  "description": "Interpret Ignav cash and award flight results and migrate Amadeus Self-Service searches to the Ignav API.",
   "author": {
     "name": "Ignav",
     "url": "https://ignav.com"
@@ -22,6 +22,7 @@
         "privacyPolicyURL": "https://ignav.com/privacy",
         "termsOfServiceURL": "https://ignav.com/terms",
         "defaultPrompt": [
+          "Compare cash fares and points plus taxes in these Ignav results.",
           "Which flights need separate purchases in this Ignav response?",
           "Help me migrate this Amadeus Self-Service search to Ignav and test it offline."
         ],

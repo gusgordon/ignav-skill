@@ -2,13 +2,13 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.gusgordon/ignav-flights",
   "title": "Ignav Flights",
-  "description": "Live flight prices and working booking links for AI agents and travel apps.",
-  "websiteUrl": "https://ignav.com/docs/mcp",
+  "description": "Compare cash fares and award flights, search flexible dates and get booking links.",
+  "websiteUrl": "https://ignav.com/flight-mcp-server",
   "repository": {
     "url": "https://github.com/gusgordon/ignav-skill",
     "source": "github"
   },
-  "version": "1.0.0",
+  "version": "1.1.0",
   "remotes": [
     {
       "type": "streamable-http",
