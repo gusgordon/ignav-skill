@@ -43,6 +43,7 @@ Pass the selected itinerary’s `ignav_id` to the matching tool on the same acco
 - [API quickstart](https://ignav.com/docs/quickstart) and [OpenAPI schema](https://ignav.com/openapi.json)
 - [Flight tool evaluations](examples/flight-itinerary-tool-calling-evals) with 144 synthetic prompts, MCP and REST examples and an offline scorer.
 - [Flight API benchmark](examples/flight-api-benchmarks) with timing, booking link coverage and an offline ranking example for 50 routes.
+- [Cheapest-fare widget](examples/cheapest-fare-widget) with a [47-airport sample](https://gusgordon.github.io/ignav-skill/fares/?to=CTS) and a one-request server refresh.
 - [Fare analytics in Colab](https://colab.research.google.com/github/gusgordon/ignav-skill/blob/main/examples/fare-analytics.ipynb)
 - [Split booking on StackBlitz](https://stackblitz.com/github/gusgordon/ignav-skill/tree/main/examples/split-booking?file=index.html)
 

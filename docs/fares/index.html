@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Cheapest round-trip fares by airport | Ignav</title>
+  <style>
+    * { box-sizing: border-box }
+    body { margin: 0; color: #162133; font: 14px/1.45 system-ui, sans-serif }
+    main { margin: auto; max-width: 460px; border: 1px solid #d9dfe7; border-radius: 16px; background: white; overflow: hidden }
+    header, footer, li { padding: 12px clamp(12px, 4vw, 20px) }
+    header { background: #f3f6fa }
+    label, li { display: flex; align-items: center; justify-content: space-between; gap: 8px }
+    label { font-size: 19px; font-weight: 650; letter-spacing: -.03em }
+    select { border: 1px solid #bdc7d3; border-radius: 8px; padding: 5px 10px; font: inherit; background: white; color: inherit }
+    p, ol { margin: 0; padding: 0 }
+    p, footer, small { color: #515d6e; font-size: 13px }
+    header p { margin-top: 4px }
+    li { padding-block: 9px; border-top: 1px solid #e5e9ef; font-weight: 600 }
+    li:first-child strong { color: #a8391e; font-size: 25px }
+    strong { font-size: 18px; letter-spacing: -.03em; font-variant-numeric: tabular-nums }
+    small { display: block; font-weight: 400 }
+    footer { padding-block: 11px; border-top: 1px solid #d9dfe7 }
+    a { color: #334155; text-underline-offset: 3px }
+    #message { padding: 16px }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <label>Round trips to <select id="destination" disabled></select></label>
+    <p>1 adult · Economy · USD estimates</p>
+  </header>
+  <div aria-live="polite">
+    <p id="message">Enable JavaScript to compare fares.</p>
+    <ol id="trips" aria-label="Lowest prices first"></ol>
+  </div>
+  <footer>
+    <p id="snapshot"></p>
+    <a href="https://ignav.com/library/travel-content-media" target="_blank" rel="nofollow">Flight data by Ignav</a>
+  </footer>
+</main>
+<script type="module">
+  const select = document.querySelector("#destination");
+  const message = document.querySelector("#message");
+  const trips = document.querySelector("#trips");
+  const snapshot = document.querySelector("#snapshot");
+  const dates = new Intl.DateTimeFormat("en-US", { dateStyle: "medium", timeZone: "UTC" });
+  const usd = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", trailingZeroDisplay: "stripIfInteger" });
+
+  function show(fares) {
+    const options = fares.filter(f => f.to === select.value).sort((a, b) => a.cents - b.cents).slice(0, 3);
+    trips.replaceChildren();
+    message.hidden = options.length > 0;
+    message.textContent = "No fares for this airport in this snapshot.";
+    for (const fare of options) {
+      const li = document.createElement("li");
+      const route = document.createElement("span");
+      route.textContent = fare.from + " → " + fare.to;
+      const range = document.createElement("small");
+      range.textContent = dates.formatRange(new Date(fare.departure), new Date(fare.return));
+      route.append(range);
+      const price = document.createElement("strong");
+      price.textContent = usd.format(fare.cents / 100);
+      li.append(route, price);
+      trips.append(li);
+    }
+    const seen = options.map(f => f.observed).sort();
+    snapshot.textContent = seen.length
+      ? "Snapshot " + dates.formatRange(new Date(seen[0]), new Date(seen.at(-1))) + ". Prices can change."
+      : "";
+  }
+
+  message.textContent = "Loading fares…";
+  try {
+    const response = await fetch("fares.json");
+    if (!response.ok) throw new Error();
+    const fares = await response.json();
+    const airports = [...new Set(fares.map(f => f.to))].sort();
+    const requested = new URLSearchParams(location.search).get("to")?.toUpperCase() || airports[0];
+    if (!airports.includes(requested)) select.add(new Option("Select", ""));
+    for (const code of airports) select.add(new Option(code, code, false, code === requested));
+    select.disabled = airports.length === 0 || select.length === 1;
+    select.onchange = () => show(fares);
+    show(fares);
+  } catch {
+    trips.replaceChildren();
+    message.hidden = false;
+    message.textContent = "Fare data is unavailable.";
+  }
+</script>
+</body>
+</html>
