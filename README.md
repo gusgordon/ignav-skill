@@ -41,6 +41,7 @@ Pass the selected itinerary’s `ignav_id` to the matching tool on the same acco
 
 - [Convert Amadeus search parameters](https://gusgordon.github.io/ignav-skill/) to Ignav JSON or cURL in your browser. See the [migration guide](https://ignav.com/library/amadeus-self-service-shutdown) for Python and Node.js examples.
 - [API quickstart](https://ignav.com/docs/quickstart) and [OpenAPI schema](https://ignav.com/openapi.json)
+- [Flight API benchmark](examples/flight-api-benchmarks) with timing, booking link coverage and an offline ranking example for 50 routes.
 - [Fare analytics in Colab](https://colab.research.google.com/github/gusgordon/ignav-skill/blob/main/examples/fare-analytics.ipynb)
 - [Split booking on StackBlitz](https://stackblitz.com/github/gusgordon/ignav-skill/tree/main/examples/split-booking?file=index.html)
 
