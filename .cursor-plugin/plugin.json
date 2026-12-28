@@ -1,7 +1,7 @@
 {
   "name": "ignav-flights",
   "displayName": "Ignav Flights",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "description": "Compare cash and award flights, find checkout links and migrate Amadeus Self-Service searches. Live searches require a connected Ignav account.",
   "author": {
     "name": "Gus Gordon",
