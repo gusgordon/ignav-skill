@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "ignav-flight-tools",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "description": "Interpret Ignav cash and award flight results and migrate Amadeus Self-Service searches to the Ignav API.",
   "author": {
     "name": "Ignav",
