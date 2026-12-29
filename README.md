@@ -1,17 +1,21 @@
 # Ignav flight search and migration skills
 
-Use [Ignav Flights](skills/ignav-flights/SKILL.md) to compare itineraries and understand which flights need separate purchases. Use [Amadeus Self-Service to Ignav](skills/amadeus-self-service-to-ignav/SKILL.md) to migrate flight offers, flexible-date searches and airport lookups.
+[Ignav Flights](skills/ignav-flights/SKILL.md) lets you compare flights by price, points, travel time and number of stops. If a round trip needs two separate purchases, it shows you which flights to buy together.
+
+If you used Amadeus Self-Service, [the migration skill](skills/amadeus-self-service-to-ignav/SKILL.md) converts your flight searches, date ranges and airport lookups to Ignav.
 
 ## Install a skill
 
-Choose the skill you need with the [skills CLI](https://skills.sh/docs).
+Install either skill with the [skills CLI](https://skills.sh/docs).
 
 ```sh
 npx skills add gusgordon/ignav-skill --skill ignav-flights
 npx skills add gusgordon/ignav-skill --skill amadeus-self-service-to-ignav
 ```
 
-Try “Help me migrate this Amadeus round-trip search to Ignav. Test it offline.” You can use both skills with supplied code or data. The [ChatGPT and Codex package](plugin.json) includes the skills alone. Install both skills together with Codex CLI.
+For example, paste in an Amadeus request and ask “Can you convert this to Ignav and test it offline?”
+
+To install both skills in Codex without the MCP server, use the [Codex plugin](plugin.json).
 
 ```sh
 codex plugin marketplace add gusgordon/ignav-skill
@@ -35,7 +39,7 @@ Resolve ambiguous airports with `search_airports`. For flexible dates, use a cal
 | Cash | `search_cheapest_dates` | `search_flights` | `get_booking_links` |
 | [Points or miles](https://ignav.com/docs/awards) | `search_award_cheapest_dates` (one-way) | `search_awards` | `get_award_booking_links` |
 
-Pass the selected itinerary’s `ignav_id` to the matching tool on the same account. Each group in `booking_options` needs one purchase. Travelers choose one link per group and confirm availability and final prices before paying or transferring points. Ignav cannot issue tickets or manage reservations.
+Pass the `ignav_id` from the search to the corresponding booking tool using the same account. If `booking_options` has two groups, you’ll need two purchases. Pick one link per group and check the total on each seller’s site before paying or transferring points.
 
 ## Developer examples
 
