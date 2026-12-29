@@ -1,10 +1,10 @@
 # Flight API benchmark
 
-Ignav maintains this example and measures its own service. It tests one workflow on 50 airport pairs across six continents. The routes are fixed in [benchmark.py](benchmark.py). They mix short, long, domestic and international trips. They are a convenience sample. One run says little about any particular airline, departure date, network or season.
+How long does it take to find the cheapest round trip on Ignav and get the booking links? Here’s how the API did on [50 routes](benchmark.py).
 
 ## December 28, 2026
 
-[Download the raw measurements and quote projections](2026-12-28.json). On Jan 27–Feb 3, 2027 trips, all 50 searches returned fares. The fastest lowest-price options had links covering both legs on 47 routes. Eight offered a link labeled for the exact flights in every purchase group.
+The search dates were January 27 to February 3, 2027. All 50 routes had fares. On 47 routes the cheapest itinerary had booking links for both directions. On eight routes, each purchase had a link marked `exact_flight`. [Download the results](2026-12-28.json).
 
 | Stage | Attempts | p50 | p95 |
 | --- | ---: | ---: | ---: |
@@ -18,7 +18,7 @@ Across 5,417 quotes, $25 extra saved at least one hour on 10 routes. Limiting bo
 
 ## Reproduce the results offline
 
-Use Python 3.11 or later. The report needs only the standard library. No API key or HTTP calls are involved.
+Run the report with Python 3.11 or later. It reads the saved results and uses the standard library.
 
 ```sh
 python report.py 2026-12-28.json
@@ -33,7 +33,7 @@ uv run --with requests benchmark.py YYYY-MM-DD > run.json
 uv run --no-project report.py run.json
 ```
 
-The published run used the [public Playground](https://ignav.com/playground) with a short-lived session. The script uses the published REST API with an API key. Both use the same search and booking logic. Authentication, network conditions and results can differ. Do not compare these client-side timings as if the two clients were identical.
+The original test ran in the [Playground](https://ignav.com/playground). The script calls the same search and booking logic with your API key. Timings include the round trip over your network.
 
 ## What gets measured
 
@@ -46,4 +46,4 @@ The published run used the [public Playground](https://ignav.com/playground) wit
 
 Each trial records route, UTC start, health, search, and any booking lookup. `observed_at` comes from the search response. `returned` counts all itineraries. The `quotes` arrays are a projection of eligible results in API order. The header's `columns` describe total USD cents, leg durations in minutes, local departure minutes after midnight on each travel date and stops per leg. Distinct flights may have equal values after removing flight details. Account credentials, itinerary handles and seller URLs are excluded.
 
-The [report script](report.py) also ranks each route under five budgets. It compares the fastest minimum-price round trip with the fastest one within the extra budget, adding the two journey times including connections. The second pass requires **both** departures to stay within 90 minutes of their respective starting times, on the same dates. A saving of exactly 60 minutes counts. Equal-price time differences are reported separately. These are observed search quotes. They do not guarantee availability or the final price at checkout.
+The [report script](report.py) tries five budgets per route. For each one it finds the fastest trip you can get for that much more than the lowest fare. Travel time includes connections in both directions. The second pass keeps each departure on the same date and within 90 minutes of the original time. A saving of exactly 60 minutes counts. The report breaks out ties in price separately.

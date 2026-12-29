@@ -1,12 +1,12 @@
 # Flight itinerary tool calling evaluations
 
-When should a flight assistant search, ask a question, or answer from the information already in front of it?
+Say you want to spend five nights in Miami and can leave Chicago anytime from February 1 to 12. A flight assistant can check the whole range with one calendar request. Leave out the length of the trip and it should ask when you’re coming back.
 
-[144 synthetic requests](data/test.jsonl) test that first decision. Each has a reference action and something to check in the reply. The 114 calls come with both an [MCP tool](https://ignav.com/docs/mcp#mcp-tools) and a [REST operation](https://ignav.com/api/openapi.json). The other 30 requests need no call. Ignav made the set to evaluate its own interface. It contains no customer messages, live booking IDs, prices collected from travelers or model results.
+These [144 synthetic requests](data/test.jsonl) test what the assistant does first. For 114 of them you can compare its proposed call to the expected [MCP arguments](https://ignav.com/docs/mcp#mcp-tools) or [REST request](https://ignav.com/api/openapi.json). The other 30 should take no API calls.
 
 ## Try it offline
 
-Use Python 3.10+ in this directory. No dependencies, account or network access are needed.
+Run these from this directory with Python 3.10 or later. The scorer runs offline and uses the standard library.
 
 ```sh
 python evaluate.py prompts > prompts.jsonl
@@ -23,7 +23,7 @@ F001 asks for the cheapest five-night trip from ORD to MIA, departing February 1
 
 The equivalent REST operation is `POST /api/fares/cheapest-dates`. Send only the arguments object as the body. F007 shows the special case of an airport lookup, where MCP uses `query` and `GET /api/airports` uses the query parameter `q`. F015 needs a return date or length of stay.
 
-## Run a controlled comparison
+## Score your assistant
 
 Give the assistant the tool definitions, these conventions and **one prompt at a time**. Keep the other columns out of the model input.
 
@@ -51,9 +51,11 @@ python evaluate.py mcp predictions.jsonl
 python evaluate.py rest rest-predictions.jsonl
 ```
 
-Report the number submitted, actions correct out of 144, correct tool selections and exact calls out of 114, and unnecessary calls out of 30. Missing IDs earn no credit. Object key order is ignored. Extra defaults, alternate endpoints, different list order or different numeric types can lose strict credit even when a request works. Review those cases and grade the actual answers separately against `review`. If comparing servers, preserve each server name in your logs and map only the target server’s tools to the bare names here.
+Count correct actions out of 144, correct tools and exact calls out of 114, and unnecessary calls out of 30. A missing prediction counts as a miss.
 
-## Coverage and limits
+The scorer ignores JSON key order. An extra default, a different endpoint, a reordered list or a float in place of an integer can still fail an exact match. Use the `review` field to check the answer itself. If you’re comparing servers, keep their names in your logs and strip the prefix only from the server you’re testing.
+
+## Test cases
 
 | Task | Cases |
 | --- | ---: |
@@ -70,4 +72,4 @@ Report the number submitted, actions correct out of 144, correct tool selections
 
 Each row has `id`, `prompt`, `action` and `review`. Calls also have `tool` and `arguments_json` for MCP, plus `method`, `path`, `operation_id` and `parameters_json` for REST. The two JSON strings keep request shapes intact across table readers. Inapplicable fields are empty strings.
 
-The English examples were written with AI assistance and checked against the December 28, 2026 MCP and OpenAPI schemas and request validators. They include paired cash and points tasks, local time bounds, baggage, passengers, calendar limits and different checkout paths. Illustrative flight numbers have no implied live service. This small public test split reflects the interface and its conventions. It cannot establish airline availability, general model accuracy or an independent ranking of flight services.
+The expected calls were checked against Ignav’s MCP and OpenAPI schemas and request validators on December 28, 2026.

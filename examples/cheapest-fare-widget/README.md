@@ -1,6 +1,6 @@
 # Cheapest round trips by destination
 
-[Try the Sapporo example](https://gusgordon.github.io/ignav-skill/fares/?to=CTS). The widget sorts fares by price and shows up to three options for the chosen airport. Each lists the origin, both travel dates and the round-trip total in US dollars. The browser only loads a static HTML page and its adjacent JSON file.
+[Try it with Sapporo](https://gusgordon.github.io/ignav-skill/fares/?to=CTS). The widget reads a JSON file and shows the three cheapest round trips it finds to your destination. Each row has the departure airport, dates and total in USD.
 
 ## Embed the sample
 
@@ -13,7 +13,7 @@
 </iframe>
 ```
 
-Set `to` to one of the 47 destination codes in the selector and update the iframe title. Try `MEL` for Melbourne or `CDG` for Paris. Unknown codes show an empty state. The sample uses the lowest price per route and date in the [December 28, 2026 snapshot](https://ignav.com/library/global-flight-prices), restricted to the three dates common to all 50 routes. The prices are historical. No booking or account is needed.
+Set `to` to one of the 47 airports in the dropdown and change the iframe title to match. For example, use `MEL` for Melbourne or `CDG` for Paris. The sample uses the lowest fare per route and date from the [December 28, 2026 data](https://ignav.com/library/global-flight-prices), for the three dates that all 50 routes have in common.
 
 ## Use your own prices
 
@@ -27,4 +27,4 @@ python /path/to/refresh.py HND CTS
 
 Each run makes one [calendar request](https://ignav.com/docs/cheapest-dates) for 31 departure dates starting three weeks ahead. It uses one adult in economy, a seven-day return and the US market. A successful request [counts toward usage](https://ignav.com/pricing), even if no date has a price. The script replaces the JSON after a successful response and writes an empty list if no dates are priced. Page views make zero API calls.
 
-The widget labels the UTC observation date. Calendar prices are estimates and can change. To offer checkout on your own page, run an [exact search](https://ignav.com/docs/round-trip) after the reader chooses dates. Confirm the itinerary before requesting [booking links](https://ignav.com/docs/booking-links).
+The widget shows when the estimates were collected in UTC. Once someone picks dates, [look up flights](https://ignav.com/docs/round-trip) and get [booking links](https://ignav.com/docs/booking-links) for the itinerary they choose.
